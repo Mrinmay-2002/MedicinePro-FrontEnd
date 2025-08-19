@@ -1,0 +1,19 @@
+{
+  "medicines": [
+    {
+      "medicine_name": "calpol-650",
+      "medicine_comp": "paracitamole",
+      "medicine_price": 120,
+      "used_for": "fever",
+      "id": "6529"
+    },
+    {
+      "id": "7959",
+      "medicine_id": "med-96381755255503931",
+      "medicine_name": "pan-40",
+      "medicine_comp": "rantac",
+      "medicine_price": "200",
+      "used_for": "gastic"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<div class="container">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col">
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>MDEICINE NAME</th>
+                        <th>MEDICINE COMPOSITION</th>
+                        <th>MEDICINE PRICE</th>
+                        <th>USED FOR</th>
+                    </tr>
+                    @for(mObj of MedicineList; track mObj.id){
+                    <tr>
+                        <td><input type="radio" name="r1" data-target="#SelectMedicine" data-toggle="modal" (click)="onSelect(mObj.id)"></td>
+                        <td>{{mObj.medicine_name}}</td>
+                        <td>{{mObj.medicine_comp}}</td>
+                        <td>{{mObj.medicine_price}}</td>
+                        <td>{{mObj.used_for}}</td>
+
+                    </tr>
+
+                    }
+                 
+                </table>
+            </div>
+            <div class="col">
+                <form>
+                <header class="modal-header">ADD MEDICINES</header>
+        <div class="form-group">
+            MEDICINE NAME: <input type="text" name="mname" required class="form-control" [(ngModel)]="myForm.medicine_name">
+        </div>
+        <div class="form-group">
+            MEDICINE COMPOSITION : <input type="text" name="mcomp" required class="form-control" [(ngModel)]="myForm.medicine_comp" >
+        </div>
+        <div class="form-group">
+            MEDICINE PRICE : <input type="text" name="mprice" required class="form-control" [(ngModel)]="myForm.medicine_price">
+        </div>
+        <div class="form-group">
+            USED FOR : <input type="text" name="mdesc" required class="form-control" [(ngModel)]="myForm.used_for">
+        </div>
+        <div class="form-group">
+            <button class="btn btn-sm btn-outline-primary" (click)="onSubmit()">ADD</button>
+        </div>
+        </form>
+        </div>
+        </div>
+        
+    </div>
+</div>
+
+
+
+<div class="modal" tabindex="-1" id="SelectMedicine">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">EDIT/DELETE</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+            MEDICINE NAME: <input type="text" name="mname1" required class="form-control" [(ngModel)]="myForm.medicine_name">
+        </div>
+        <div class="form-group">
+            MEDICINE COMPOSITION : <input type="text" name="mcomp1" required class="form-control" [(ngModel)]="myForm.medicine_comp">
+        </div>
+        <div class="form-group">
+            MEDICINE PRICE : <input type="text" name="mprice1" required class="form-control" [(ngModel)]="myForm.medicine_price">
+        </div>
+        <div class="form-group">
+            USED FOR : <input type="text" name="mdesc1" required class="form-control" [(ngModel)]="myForm.used_for">
+        </div>
+        <div class="form-group">
+            <button class="btn btn-sm btn-outline-primary" (click)="onUpdate()">UPDATE</button> | 
+            <button class="btn btn-sm btn-outline-primary" (click)="onDelete()">DELETE</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
